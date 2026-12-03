@@ -1225,10 +1225,11 @@ p,.b-cap,h3{text-wrap:pretty}
     <div class="foot-about">
       <p class="foot-h">about the numbers</p>
       <p>Every price is a typical figure from a built-in dataset of <span id="dataCount">backpacker cities</span>, adjusted every day for exchange-rate moves (<a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">rates by Exchange Rate API</a>). Hostel and food prices themselves are not live, and legs marked “estimate” are calculated from distance. Hostels are examples, not endorsements, and some cities list a type of place instead of a named property. Packtrack doesn't sell anything: booking buttons open the seller's own site. Check live prices before you book.</p>
+      <p class="foot-indep">Packtrack is independent and not affiliated with or endorsed by Hostelworld, 12Go, Trainline, Google, Rome2Rio or any other site it links to. Their names are trademarks of their owners, used only to show where a link goes.</p>
     </div>
     <div class="foot-meta">
       <p class="foot-h">rates and credits</p>
-      <p>Fixed rates: €1 = $1.08 = £0.85</p>
+      <p id="fxFoot">Exchange rates: €1 = $1.08 = £0.85</p>
       <details class="credits"><summary>photo credits</summary><div id="photoCredits"></div></details>
     </div>
   </footer>
@@ -5215,6 +5216,8 @@ function applyFx(set) {
   if (r.USD) RATES.USD.rate = r.USD;
   if (r.GBP) RATES.GBP.rate = r.GBP;
   fx = { day: set.day, r };
+  const ff = document.getElementById('fxFoot');
+  if (ff) ff.textContent = `Exchange rates of ${fxLabel()}: €1 = $${RATES.USD.rate.toFixed(2)} = £${RATES.GBP.rate.toFixed(2)}`;
   return true;
 }
 const fxLabel = () => fx ? new Date(fx.day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
