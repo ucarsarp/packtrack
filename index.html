@@ -1202,7 +1202,7 @@ p,.b-cap,h3{text-wrap:pretty}
         <ol class="stops" id="stops"></ol>
         <div class="addwrap">
           <svg class="ic"><use href="#i-pin"/></svg>
-          <input class="input" id="add" type="text" autocomplete="off" spellcheck="false" placeholder="Add a stop yourself" role="combobox" aria-expanded="false" aria-controls="ac" aria-autocomplete="list">
+          <input class="input" id="add" type="text" autocomplete="off" spellcheck="false" placeholder="Add a stop yourself" aria-label="Add a stop" role="combobox" aria-expanded="false" aria-controls="ac" aria-autocomplete="list">
           <div class="ac" id="ac" role="listbox" hidden></div>
         </div>
         <p class="hint" id="routeHint"></p>
@@ -2872,6 +2872,8 @@ function regionPhoto(region, n) {
 function routePhoto(ids, n) {
   const hit = ids.find(id => CITY_PHOTOS[id] && PHOTOS[CITY_PHOTOS[id]]);
   if (hit) return CITY_PHOTOS[hit];
+  const own = ids.find(id => PHOTOS['city_' + id]);
+  if (own) return 'city_' + own;
   for (const id of ids) { const k = CITIES[id] && regionPhoto(CITIES[id].region, n); if (k) return k; }
   return '';
 }
@@ -2879,7 +2881,7 @@ function routePhoto(ids, n) {
 const POPULAR_STARTS = ['bangkok','lisbon','lima','hanoi','barcelona','medellin'];
 const FILLERS = ['Slow morning, then wander with no plan', 'Markets, laundry and a long lunch', 'Day trip or rest day: your call'];
 // Search names for the outbound "check live prices" links, where the city name alone is ambiguous.
-const HOSTEL_SEARCH_NAME = { halong: 'Cat Ba Island', bali: 'Canggu', krabi: 'Ao Nang', penang: 'George Town', cinqueterre: 'Riomaggiore', petra: 'Wadi Musa', atitlan: 'San Pedro La Laguna', flores: 'Flores', sal: 'Santa Maria', papeete: 'Papeete', chania: 'Chania', granadaes: 'Granada', trinidadcu: 'Trinidad', mahe: 'Mahe', ezulwini: 'Ezulwini', gili: 'Gili Trawangan' };
+const HOSTEL_SEARCH_NAME = { halong: 'Cat Ba Island', bali: 'Canggu', krabi: 'Ao Nang', penang: 'George Town', cinqueterre: 'Riomaggiore', petra: 'Wadi Musa', atitlan: 'San Pedro La Laguna', flores: 'Flores', sal: 'Santa Maria', papeete: 'Papeete', chania: 'Chania', granadaes: 'Granada', trinidadcu: 'Trinidad', mahe: 'Mahe', ezulwini: 'Lobamba', gili: 'Gili Trawangan', kohrong: 'Koh Rong Island', siargao: 'Siargao Island', kazbegi: 'Stepantsminda' };
 
 /* ============================================================
    2. PLAN ENGINE  (pure functions: state in, plan out)
@@ -4385,8 +4387,12 @@ $('#styles').addEventListener('click', e => {
 });
 
 /* ---- step 01: a city or a country opens route ideas from there ---- */
+const COUNTRY_ALIAS = { 'United States': ['USA', 'US', 'America', 'United States of America'], 'United Kingdom': ['UK', 'Britain', 'Great Britain', 'England', 'Scotland', 'Wales'],
+  "Côte d'Ivoire": ['Ivory Coast', 'Cote dIvoire'], 'Cape Verde': ['Cabo Verde'], 'Czechia': ['Czech Republic'], 'Turkey': ['Türkiye', 'Turkiye'], 'Eswatini': ['Swaziland'],
+  'Timor-Leste': ['East Timor'], 'United Arab Emirates': ['UAE', 'Dubai'], 'South Korea': ['Korea'], 'Netherlands': ['Holland', 'The Netherlands'], 'North Macedonia': ['Macedonia'],
+  'Bosnia and Herzegovina': ['Bosnia'], 'Laos': ['Lao'], 'Vietnam': ['Viet Nam'], 'Myanmar': ['Burma'] };
 const FROM = ALL_CITIES.map(c => ({ label: `${c.name}, ${c.country}`, value: 'c:' + c.id, keys: [norm(`${c.name}, ${c.country}`), norm(c.name)] }))
-  .concat(COUNTRIES.map(k => ({ label: k, value: 'k:' + k, keys: [norm(k)] })));
+  .concat(COUNTRIES.map(k => ({ label: k, value: 'k:' + k, keys: [norm(k), ...(COUNTRY_ALIAS[k] || []).map(norm)] })));
 $('#fromList').innerHTML = COUNTRIES.map(k => `<option value="${esc(k)}">`).join('') +
   ALL_CITIES.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.name)}, ${esc(c.country)}">`).join('');
 $('#dataCount').textContent = `${ALL_CITIES.length} backpacker cities in ${COUNTRIES.length} countries and territories`;
