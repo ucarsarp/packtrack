@@ -26,15 +26,17 @@
   <li><b>With an account:</b> your email address, the name you choose, and your password (stored only as a secure hash by our login provider). We also store what you choose to save: trips, saved cities, route ratings and city reviews.</li>
   <li><b>Reviews are public.</b> Your chosen name, the review and its date are shown to everyone. Your email is never shown.</li>
   <li><b>Review reports:</b> if you report a review we store which review, the time and, if you are logged in, your account ID.</li>
+  <li><b>Usage statistics:</b> we use PostHog, in its cookieless mode, to count visits and see which features people use: pages viewed, buttons and links clicked, rough location (country or city, worked out from your IP address), browser, device type and the site that referred you. Nothing is stored on your device for this, you are never identified, and statistics are never linked to your account or email. Your IP address is not kept as part of the statistics. Visits made on the same day can be counted as one visitor using a hash that changes every day.</li>
   <li><b>Technical logs:</b> our hosting and database providers keep short-lived server logs (such as IP address and time of request) for security and to keep the service running.</li>
 </ul>
-<p>We don't use advertising, analytics, tracking pixels or cookies for tracking. Your login session is kept in your browser's local storage, which is strictly necessary for the account to work, so no consent banner is needed.</p>
+<p>We don't use advertising, tracking pixels or cookies. Your login session is kept in your browser's local storage, which is strictly necessary for the account to work, and the usage statistics above store nothing on your device, so no consent banner is needed.</p>
 
 <h2>Why we use it, and the legal basis</h2>
 <ul>
   <li>To provide your account and the features you ask for (saving trips, posting reviews): <i>performance of a contract</i> (GDPR art. 6(1)(b)).</li>
   <li>To send emails needed for the account, such as confirming your address or resetting your password: <i>performance of a contract</i>.</li>
   <li>To keep the service secure, prevent abuse and moderate reported reviews: <i>legitimate interests</i> (art. 6(1)(f)).</li>
+  <li>To understand, in aggregate, how the planner is used so we can improve it: <i>legitimate interests</i> (art. 6(1)(f)). You can object at any time by emailing us, or block it with any content blocker.</li>
 </ul>
 <p>We never sell your data and never use it for advertising.</p>
 
@@ -42,13 +44,14 @@
 <ul>
   <li><b>Supabase</b> (database and login), servers in the EU (Frankfurt, Germany).</li>
   <li><b>GitHub Pages</b> (GitHub, Inc.) serves the website files and may log IP addresses for security.</li>
+  <li><b>PostHog</b> (usage statistics), on its EU cloud with data stored in Frankfurt, Germany.</li>
   <li>When you view a plan, your browser loads <b>map tiles from OpenStreetMap</b> and <b>photos from Wikimedia Commons</b>, which see your IP address like any website you visit. Fonts and code are served from packtrack.online itself.</li>
   <li>Booking buttons open other websites (Hostelworld, 12Go, Trainline, Google Flights, Rome2Rio). We don't send them any personal data; once you are on their site, their own privacy policies apply.</li>
 </ul>
 <p>Some providers are based in the United States. Where data leaves the EU, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
 <h2>How long we keep it</h2>
-<p>Account data stays until you delete your account. Deleting it removes your profile, reviews, saved trips and saved cities straight away; backups held by our database provider roll off within a few days. Review reports are kept for up to 12 months.</p>
+<p>Account data stays until you delete your account. Deleting it removes your profile, reviews, saved trips and saved cities straight away; backups held by our database provider roll off within a few days. Review reports are kept for up to 12 months, and usage statistics for up to 7 years in aggregate form.</p>
 
 <h2>Your rights</h2>
 <p>You can access, correct, export or delete your data, object to or restrict its use, and withdraw any consent. You can delete your account yourself under <b>Log in → your account → Delete my account</b>. For anything else, email <a href="mailto:hello@packtrack.online">hello@packtrack.online</a> and we'll reply within one month. You also have the right to complain to a data protection authority. In Spain that is the <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos (AEPD)</a>.</p>

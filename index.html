@@ -5389,6 +5389,22 @@ $('#photoCredits').innerHTML = [...new Set(Object.values(PHOTOS))].map(ph =>
   `<a href="${ph.page}" target="_blank" rel="noopener noreferrer">${esc(ph.alt)}</a> by ${esc(ph.by)}, ${licUrl(ph.lic) ? `<a href="${licUrl(ph.lic)}" target="_blank" rel="noopener noreferrer license">${esc(ph.lic)}</a>` : esc(ph.lic)}`).join(' · ') +
   '. All from Wikimedia Commons, resized and cropped to fit. Packtrack is not endorsed by the photographers.';
 
+/* ---------- analytics: PostHog (EU), cookieless ----------
+   No cookies, no stored IDs and no user identification, so no consent banner is needed.
+   Loaded after the page, only on the live site; posthog-js 1.449.2 is self-hosted (MIT). */
+window.addEventListener('load', () => {
+  if (location.hostname !== 'packtrack.online') return;
+  const s = document.createElement('script');
+  s.src = 'vendor/posthog.js'; s.async = true;
+  s.onload = () => window.posthog && window.posthog.init('phc_xoyvnxDi4LBSsJd8qdBoJ4VrycbExWEoStnPgDaifw8i', {
+    api_host: 'https://eu.i.posthog.com', ui_host: 'https://eu.posthog.com',
+    cookieless_mode: 'always', persistence: 'memory', person_profiles: 'never',
+    capture_pageview: true, capture_pageleave: true, autocapture: true,
+    disable_session_recording: true, disable_surveys: true, advanced_disable_flags: true,
+  });
+  document.head.appendChild(s);
+});
+
 /* ---------- daily exchange rates ----------
    A database job stores the day's rates (per 1 EUR) every morning at 01:10 UTC.
    Prices in the dataset were set against the rates of BASE_FX.day; each city's prices
