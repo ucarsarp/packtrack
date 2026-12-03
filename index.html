@@ -121,6 +121,12 @@ h1 em,h3 em{color:var(--ink-soft)}
 .label small{font-weight:400;font-size:13px}
 .input,.select{width:100%;height:46px;border:1px solid var(--line);border-radius:var(--r-ui);background:var(--surface);color:var(--ink);padding:0 14px;font-size:16px;transition:border-color .18s,box-shadow .18s}
 .input::placeholder{color:var(--ink-soft)}
+.pw-wrap{position:relative}
+.pw-wrap .input{padding-right:48px}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink-soft);border-radius:8px;cursor:pointer}
+.pw-eye:hover{color:var(--ink)}
+.pw-eye:focus-visible{outline:2px solid var(--act);outline-offset:-2px}
+.pw-eye .ic{width:20px;height:20px}
 .input:focus,.select:focus{outline:0;border-color:var(--act);box-shadow:0 0 0 3px var(--act-tint)}
 .select option{background:var(--surface);color:var(--ink)}
 .row{display:flex;gap:8px}
@@ -1113,6 +1119,8 @@ p,.b-cap,h3{text-wrap:pretty}
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.2c.9-3.6 3.7-5.6 7.200-5.600s6.300 2 7.200 5.600"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 4h10v16.200l-5-3.600-5 3.600z"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.6v5.2M12 16.2h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-2.9 3.6M6.5 7.6C4 9.3 2.5 12 2.5 12S6 18 12 18c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.4 4.4L19 7.6" stroke-width="2.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8 8 0 1 1 9.4 4 6.4 6.4 0 0 0 20 14.6z"/></symbol>
     <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><path d="M8.6 8.6L20 18M8.6 15.4L20 6"/></symbol>
@@ -1240,7 +1248,8 @@ p,.b-cap,h3{text-wrap:pretty}
     <div class="field"><label class="label" for="authEmail"><span>Email</span></label>
       <input class="input" id="authEmail" type="email" autocomplete="email" maxlength="120"></div>
     <div class="field"><label class="label" for="authPw"><span>Password</span><small>6 characters or more</small></label>
-      <input class="input" id="authPw" type="password" autocomplete="current-password" maxlength="100"></div>
+      <div class="pw-wrap"><input class="input" id="authPw" type="password" autocomplete="current-password" maxlength="100">
+        <button class="pw-eye" id="pwEye" type="button" aria-label="Show password" aria-pressed="false" aria-controls="authPw"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button></div></div>
     <p class="err" id="authErr" role="alert"></p>
     <button class="btn primary wide" type="submit" id="authSubmit">Log in</button>
     <p class="hint" style="text-align:center;margin-top:14px"><span id="authAlt">New here?</span> <button type="button" class="linkbtn" id="authSwitch">Create an account</button></p>
@@ -4796,6 +4805,7 @@ function openAuth(mode, why) {
   $('#authAlt').textContent = signup ? 'Already have an account?' : 'New here?';
   $('#authSwitch').textContent = signup ? 'Log in' : 'Create an account';
   $('#authPw').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+  setPwVisible(false);
   $('#authErr').classList.remove('ok');
   $('#authErr').textContent = why || '';
   if (!$('#authDlg').open) $('#authDlg').showModal();
@@ -4816,6 +4826,13 @@ $('#authForm').addEventListener('submit', async e => {
     if (signup) {
       const { data, error } = await db.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: location.origin + '/' } });
       if (error) return fail(/registered/i.test(error.message) ? 'There is already an account with that email. Log in instead.' : error.message);
+      // With email confirmation on, Supabase doesn't say an address is taken: it returns a user with no sign-in identities.
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        $('#authPw').value = '';
+        openAuth('login');
+        $('#authEmail').value = email;
+        return fail('There is already an account with that email. Log in instead, or use a different email.');
+      }
       if (!data.session) {                 // the project asks people to confirm their email first
         $('#authPw').value = '';
         openAuth('login');
@@ -4831,6 +4848,16 @@ $('#authForm').addEventListener('submit', async e => {
     $('#authPw').value = ''; $('#authDlg').close();
   } catch (err) { fail(OFFLINE); } finally { $('#authSubmit').disabled = false; }
 });
+// the eye button shows or hides what's been typed in the password field
+function setPwVisible(on) {
+  const pw = $('#authPw'), eye = $('#pwEye');
+  pw.type = on ? 'text' : 'password';
+  eye.setAttribute('aria-pressed', String(on));
+  eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+  eye.querySelector('use').setAttribute('href', on ? '#i-eye-off' : '#i-eye');
+}
+$('#pwEye').addEventListener('click', () => { setPwVisible($('#authPw').type === 'password'); $('#authPw').focus(); });
+$('#authDlg').addEventListener('close', () => setPwVisible(false));
 $('#acctBtn').addEventListener('click', async () => { if (!db) await loadDb(); if (me()) { renderAccount(); $('#acctDlg').showModal(); } else openAuth('login', db ? '' : OFFLINE); });
 document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click', e => {
   if (e.target === d || e.target.closest('[data-close]')) d.close();      // backdrop or close button
