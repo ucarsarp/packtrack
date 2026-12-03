@@ -6,9 +6,193 @@
 <title>Packtrack: the backpacker trip planner</title>
 <meta name="description" content="Tell us where, how long, and how much. We'll do the spreadsheet. Day-by-day backpacking plans with typical costs, hostels and transport.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD83D'/%3E%3Cpath d='M8 23c4-1 3-7 7-8s4-6 9-7' fill='none' stroke='%2311110F' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='1 5'/%3E%3Ccircle cx='8' cy='23' r='2.6' fill='%2311110F'/%3E%3Ccircle cx='24' cy='8' r='2.6' fill='%2311110F'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Inter, Inter Tight and Instrument Serif: SIL Open Font License 1.1, self-hosted */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/InstrumentSerif-fa1a1a83.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/InstrumentSerif-a20ac721.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-fc83e075.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-749a3084.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-1ab1ad55.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-fc83e075.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-749a3084.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-1ab1ad55.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-fc83e075.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-749a3084.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-1ab1ad55.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/InterTight-320adf24.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/InterTight-8a39ba5e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/InterTight-6c70c77f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-320adf24.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-8a39ba5e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-6c70c77f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-320adf24.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-8a39ba5e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-6c70c77f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-320adf24.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-8a39ba5e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-6c70c77f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <meta name="theme-color" content="#F3F2EE">
 <link rel="canonical" href="https://packtrack.online/">
 <meta property="og:type" content="website">
@@ -783,6 +967,9 @@ a:hover{text-decoration-color:var(--ink)}
 .btn.primary{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:600}
 .btn.primary::before{content:"";width:8px;height:8px;background:currentColor;flex:none}
 .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.btn.danger{background:transparent;border-color:#b3261e;color:#b3261e} .btn.danger:hover{background:#b3261e;color:#fff}
+.foot-legal{margin-top:14px;font-size:14px} .foot-legal a{color:inherit} .auth-legal{font-size:13px;margin-top:10px;text-align:center} .auth-legal a{color:inherit}
+.rvw-report{opacity:.7} .rvw-report:hover{opacity:1}
 .btn.ghost{border-color:var(--line)}
 .chip,.chip-f,.opt,.tag,.badge-t,.rowbtn,.freebtn,.fix-d{border-radius:var(--r-pill)}
 .chip::after{color:var(--ink)}
@@ -1231,6 +1418,7 @@ p,.b-cap,h3{text-wrap:pretty}
       <p class="foot-h">rates and credits</p>
       <p id="fxFoot">Exchange rates: €1 = $1.08 = £0.85</p>
       <details class="credits"><summary>photo credits</summary><div id="photoCredits"></div></details>
+      <p class="foot-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:hello@packtrack.online">hello@packtrack.online</a></p>
     </div>
   </footer>
 </div>
@@ -1253,6 +1441,7 @@ p,.b-cap,h3{text-wrap:pretty}
         <button class="pw-eye" id="pwEye" type="button" aria-label="Show password" aria-pressed="false" aria-controls="authPw"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button></div></div>
     <p class="err" id="authErr" role="alert"></p>
     <button class="btn primary wide" type="submit" id="authSubmit">Log in</button>
+    <p class="hint auth-legal" id="authLegal" hidden>By creating an account you agree to the <a href="terms.html" target="_blank">Terms of Use</a> and confirm you are 16 or older. See how we use your data in the <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
     <p class="hint" style="text-align:center;margin-top:14px"><span id="authAlt">New here?</span> <button type="button" class="linkbtn" id="authSwitch">Create an account</button></p>
   </form>
 </dialog>
@@ -2410,7 +2599,7 @@ const PHOTOS = {
 "city_agra": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Taj_Mahal_N-UP-A28-a.jpg/960px-Taj_Mahal_N-UP-A28-a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Agra, India", "by": "Asitjain", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_N-UP-A28-a.jpg"},
 "city_andorra": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Andorra_la_Vella_-_view2.jpg/960px-Andorra_la_Vella_-_view2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Andorra la Vella, Andorra", "by": "Tiia Monto", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view2.jpg"},
 "city_antalya": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Antalya_National-Ascension-Monument_20240929_153627.jpg/960px-Antalya_National-Ascension-Monument_20240929_153627.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Antalya, Turkey", "by": "Hüseyin Gezer", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Antalya_National-Ascension-Monument_20240929_153627.jpg"},
-"city_apia": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Samoa_-_Apia_Govt_buildings.jpg/960px-Samoa_-_Apia_Govt_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Apia, Samoa", "by": "Unknown", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Samoa_-_Apia_Govt_buildings.jpg"},
+"city_apia": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Samoa_-_Apia_Govt_buildings.jpg/960px-Samoa_-_Apia_Govt_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Apia, Samoa", "by": "CloudSurfer", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Samoa_-_Apia_Govt_buildings.jpg"},
 "city_atitlan": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Atitlan_Lake.jpg/960px-Atitlan_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Lake Atitlán, Guatemala", "by": "Epiovesan: Emilio Piovesan", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Atitlan_Lake.jpg"},
 "city_ayutthaya": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ayutthaya_-_Wat_Thammikarat_-_0016.jpg/960px-Ayutthaya_-_Wat_Thammikarat_-_0016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Ayutthaya, Thailand", "by": "Stefan Fussan", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ayutthaya_-_Wat_Thammikarat_-_0016.jpg"},
 "city_bacalar": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Bacalar_-_Lagoon_of_Colors.jpg/960px-Bacalar_-_Lagoon_of_Colors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Bacalar, Mexico", "by": "Roberto Bolaños", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bacalar_-_Lagoon_of_Colors.jpg"},
@@ -2429,16 +2618,16 @@ const PHOTOS = {
 "city_ceskykrumlov": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Panorama_%C4%8Cesk%C3%BD_Krumlov%2C_2017_%2802%29.jpg/960px-Panorama_%C4%8Cesk%C3%BD_Krumlov%2C_2017_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Český Krumlov, Czechia", "by": "Draceane", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_%C4%8Cesk%C3%BD_Krumlov,_2017_(02).jpg"},
 "city_chania": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chania_old_harbour_2019e.jpg/960px-Chania_old_harbour_2019e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Chania, Greece", "by": "Cayambe", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chania_old_harbour_2019e.jpg"},
 "city_chicago": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chicago_from_North_Avenue_Beach_June_2015_panorama_2.jpg/960px-Chicago_from_North_Avenue_Beach_June_2015_panorama_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Chicago, United States", "by": "King of Hearts", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Chicago_from_North_Avenue_Beach_June_2015_panorama_2.jpg"},
-"city_cinqueterre": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg/960px-Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Cinque Terre, Italy", "by": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg"},
+"city_cinqueterre": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg/960px-Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Cinque Terre, Italy", "by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg"},
 "city_dahab": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Dahab_panorama.jpg/960px-Dahab_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Dahab, Egypt", "by": "Denis Polyakov", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Dahab_panorama.jpg"},
 "city_dalat": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Da_Lat_train_station_02.JPG/960px-Da_Lat_train_station_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Da Lat, Vietnam", "by": "Diane Selwyn (talk)", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Da_Lat_train_station_02.JPG"},
 "city_diani": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Diani_Beach_2013_Panorama_-_panoramio.jpg/960px-Diani_Beach_2013_Panorama_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Diani Beach, Kenya", "by": "Roma Neus", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Diani_Beach_2013_Panorama_-_panoramio.jpg"},
 "city_dili": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Cristo_Rei_Dili_Timor_Leste_2.jpg/960px-Cristo_Rei_Dili_Timor_Leste_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Dili, Timor-Leste", "by": "Philip Nalangan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cristo_Rei_Dili_Timor_Leste_2.jpg"},
 "city_dubrovnik": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Casco_viejo_de_Dubrovnik%2C_Croacia%2C_2014-04-14%2C_DD_07.JPG/960px-Casco_viejo_de_Dubrovnik%2C_Croacia%2C_2014-04-14%2C_DD_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Dubrovnik, Croatia", "by": "Diego Delso", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Casco_viejo_de_Dubrovnik,_Croacia,_2014-04-14,_DD_07.JPG"},
-"city_durban": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg/960px-2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Durban, South Africa", "by": "Hansueli Krapf  This   file was uploaded  with Commonist. \n\n\n\n\n\nNOTE: This image", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg"},
+"city_durban": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg/960px-2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Durban, South Africa", "by": "Hansueli Krapf", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:2011-06-22_11-54-22_South_Africa_-_Durban_4hl.jpg"},
 "city_elchalten": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Fitz_Roy%2C_Patagonia%2C_El_Chalten%2C_Argentina.jpg/960px-Fitz_Roy%2C_Patagonia%2C_El_Chalten%2C_Argentina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "El Chaltén, Argentina", "by": "lamblukas", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fitz_Roy,_Patagonia,_El_Chalten,_Argentina.jpg"},
 "city_essaouira": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Essaouira_Coastline%2C_Morocco.jpg/960px-Essaouira_Coastline%2C_Morocco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Essaouira, Morocco", "by": "Mustang Joe", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Essaouira_Coastline,_Morocco.jpg"},
-"city_fes": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg/960px-South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Fes, Morocco", "by": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg"},
+"city_fes": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg/960px-South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Fes, Morocco", "by": "Timothy A. Gonsalves", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:South_Panorama_Taza_Morocco_Nov25_A7CR_09655-62_PanoC.jpg"},
 "city_fethiye": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kelebek_m%C3%BCzesi_in_Fethiye_%28WV_Banner%29.jpg/960px-Kelebek_m%C3%BCzesi_in_Fethiye_%28WV_Banner%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Fethiye, Turkey", "by": "Ezzeldin.Elbaksawy", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kelebek_m%C3%BCzesi_in_Fethiye_(WV_Banner).jpg"},
 "city_flores": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Flores_Island.jpg/960px-Flores_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Flores, Guatemala", "by": "Juan Francisco", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Flores_Island.jpg"},
 "city_floripa": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Panorama_Florian%C3%B3polis_%288324373352%29.jpg/960px-Panorama_Florian%C3%B3polis_%288324373352%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Florianópolis, Brazil", "by": "Davi Sanchez", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_Florian%C3%B3polis_(8324373352).jpg"},
@@ -2453,7 +2642,7 @@ const PHOTOS = {
 "city_huaraz": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Huaraz_panoramic_2026.jpg/960px-Huaraz_panoramic_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Huaraz, Peru", "by": "WMrapids", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Huaraz_panoramic_2026.jpg"},
 "city_hue": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nguyen_Hue_Street_2020.jpg/960px-Nguyen_Hue_Street_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Hue, Vietnam", "by": "Timback", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Nguyen_Hue_Street_2020.jpg"},
 "city_iguazu": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/00_1838_Iguazu_Falls_from_the_Brazilian_side.jpg/960px-00_1838_Iguazu_Falls_from_the_Brazilian_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Puerto Iguazú, Argentina", "by": "W. Bulach", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:00_1838_Iguazu_Falls_from_the_Brazilian_side.jpg"},
-"city_jerusalem": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Israel_Museum%2C_Jerusalem_Panorama_14_%285888393811%29.jpg/960px-Israel_Museum%2C_Jerusalem_Panorama_14_%285888393811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Jerusalem, Israel", "by": "Ricardo Tulio Gandelman from Rio de Janeiro, Brazil", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Israel_Museum,_Jerusalem_Panorama_14_(5888393811).jpg"},
+"city_jerusalem": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Israel_Museum%2C_Jerusalem_Panorama_14_%285888393811%29.jpg/960px-Israel_Museum%2C_Jerusalem_Panorama_14_%285888393811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Jerusalem, Israel", "by": "Ricardo Tulio Gandelman", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Israel_Museum,_Jerusalem_Panorama_14_(5888393811).jpg"},
 "city_johannesburg": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/South_Africa-Johannesburg-Nelson_Mandela_Bridge001.jpg/960px-South_Africa-Johannesburg-Nelson_Mandela_Bridge001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Johannesburg, South Africa", "by": "NJR ZA", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:South_Africa-Johannesburg-Nelson_Mandela_Bridge001.jpg"},
 "city_kampot": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2016_Kampot%2C_Muzeum_Prowincji_Kampot_%2805%29.jpg/960px-2016_Kampot%2C_Muzeum_Prowincji_Kampot_%2805%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Kampot, Cambodia", "by": "Marcin Konsek", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Muzeum_Prowincji_Kampot_(05).jpg"},
 "city_kandy": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Sri_Lanka%2C_Panorama_of_Kandy_city_on_hills.jpg/960px-Sri_Lanka%2C_Panorama_of_Kandy_city_on_hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Kandy, Sri Lanka", "by": "Vyacheslav Argenberg", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Panorama_of_Kandy_city_on_hills.jpg"},
@@ -2468,8 +2657,8 @@ const PHOTOS = {
 "city_leon": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Panorama_of_Cerro_Negro_Volcano_-_Near_Leon_-_Nicaragua_-_03_%2831462520932%29.jpg/960px-Panorama_of_Cerro_Negro_Volcano_-_Near_Leon_-_Nicaragua_-_03_%2831462520932%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "León, Nicaragua", "by": "Adam Jones from Kelowna, BC, Canada", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Cerro_Negro_Volcano_-_Near_Leon_-_Nicaragua_-_03_(31462520932).jpg"},
 "city_lome": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/March%C3%A9_d%27Akod%C3%A9ss%C3%A9wa_%C3%A0_Lom%C3%A9_%28Togo%29_01_%28cropped%29.jpg/960px-March%C3%A9_d%27Akod%C3%A9ss%C3%A9wa_%C3%A0_Lom%C3%A9_%28Togo%29_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Lomé, Togo", "by": "Akouete", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_d%27Akod%C3%A9ss%C3%A9wa_%C3%A0_Lom%C3%A9_(Togo)_01_(cropped).jpg"},
 "city_losangeles": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Los_Angeles_Panorama_from_Griffith_Observatory_2013.jpg/960px-Los_Angeles_Panorama_from_Griffith_Observatory_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Los Angeles, United States", "by": "Tuxyso", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Panorama_from_Griffith_Observatory_2013.jpg"},
-"city_lucerne": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg/960px-CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Lucerne, Switzerland", "by": "Roy Egloff\n\n      \n\n\n\n\n\nNOTE: This image is a panorama  consisting of multiple f", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg"},
-"city_luxor": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Balloon_over_Luxor_-_Egypt_denoised.jpg/960px-Balloon_over_Luxor_-_Egypt_denoised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Luxor, Egypt", "by": "Balloon_over_Luxor_-_Egypt.jpg: Marcosleal\nderivative work: Pro2 (talk)", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt_denoised.jpg"},
+"city_lucerne": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg/960px-CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Lucerne, Switzerland", "by": "Roy Egloff", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:CH.LU.Luzern_Kapellbr%C3%BCcke_01_16x9-R_16384x9216.jpg"},
+"city_luxor": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Balloon_over_Luxor_-_Egypt_denoised.jpg/960px-Balloon_over_Luxor_-_Egypt_denoised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Luxor, Egypt", "by": "Marcosleal (edit by Pro2)", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt_denoised.jpg"},
 "city_macau": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Panorama_of_Macau_Peninsula2021.jpg/960px-Panorama_of_Macau_Peninsula2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Macau, Macau", "by": "Charlie fong", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Macau_Peninsula2021.jpg"},
 "city_mahe": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Aussichtspunkt_am_Anse_Intendance_Mahe_Seychellen_%2838911396944%29.jpg/960px-Aussichtspunkt_am_Anse_Intendance_Mahe_Seychellen_%2838911396944%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Mahé, Seychelles", "by": "dronepicr", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Aussichtspunkt_am_Anse_Intendance_Mahe_Seychellen_(38911396944).jpg"},
 "city_malealea": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/African_landscape.jpg/960px-African_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Malealea, Lesotho", "by": "Tjeerd Wiersma from Amsterdam, The Netherlands", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:African_landscape.jpg"},
@@ -2483,7 +2672,7 @@ const PHOTOS = {
 "city_mostar": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mostar_Old_Town_Panorama_2007.jpg/960px-Mostar_Old_Town_Panorama_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Mostar, Bosnia and Herzegovina", "by": "Ramirez", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"},
 "city_mumbai": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Panorama_at_Marine_Drive%2C_Mumbai_%2818028168398%29.jpg/960px-Panorama_at_Marine_Drive%2C_Mumbai_%2818028168398%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Mumbai, India", "by": "Vikramdeep Sidhu from Jhajjar, India", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_at_Marine_Drive,_Mumbai_(18028168398).jpg"},
 "city_munich": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Frauenkirche_Munich_March_2013.JPG/960px-Frauenkirche_Munich_March_2013.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Munich, Germany", "by": "Martin Falbisoner", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Frauenkirche_Munich_March_2013.JPG"},
-"city_naples": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg/960px-Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Naples, Italy", "by": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg"},
+"city_naples": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg/960px-Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Naples, Italy", "by": "Wolfgang Moroder", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Naples_from_the_Castello_Sant_Elmo_with_Abbazia_San_Martino_the_port_and_the_Vesuv.jpg"},
 "city_nice": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Panorama_Harbour_of_Nice_Port_Lympia_2019.jpg/960px-Panorama_Harbour_of_Nice_Port_Lympia_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Nice, France", "by": "Miguel Mendez", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_Harbour_of_Nice_Port_Lympia_2019.jpg"},
 "city_nongkhiaw": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Nong_Khiaw_pano%283%29.jpg/960px-Nong_Khiaw_pano%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Nong Khiaw, Laos", "by": "Ekrem Canli", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Nong_Khiaw_pano(3).jpg"},
 "city_ouidah": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Beach_of_Ouidah_Benin_2.jpg/960px-Beach_of_Ouidah_Benin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Ouidah, Benin", "by": "jbdodane", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Beach_of_Ouidah_Benin_2.jpg"},
@@ -2570,7 +2759,7 @@ const PHOTOS = {
 "city_barcelona": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/960px-Evening_light_over_Barcelona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Barcelona, Spain", "by": "M McBey", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg"},
 "city_paris": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Arc_de_Triomphe_HDR_2007.jpg/960px-Arc_de_Triomphe_HDR_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Paris, France", "by": "Kainet", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_HDR_2007.jpg"},
 "city_amsterdam": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png/960px-Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Amsterdam, Netherlands", "by": "Andrés Barrios", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png"},
-"city_berlin": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Berlin, Germany", "by": "File:Museumsinsel Berlin Juli 2021 1 (cropped).jpg: Kasa Fue derivative work: Ge", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museumsinsel_Berlin_Juli_2021_1_(cropped)_b.jpg"},
+"city_berlin": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Berlin, Germany", "by": "Kasa Fue (edit by Georgfotoart)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museumsinsel_Berlin_Juli_2021_1_(cropped)_b.jpg"},
 "city_prague": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prague_%286365119737%29.jpg/960px-Prague_%286365119737%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Prague, Czechia", "by": "Moyan Brenn from Italy", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Prague_(6365119737).jpg"},
 "city_vienna": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/960px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Vienna, Austria", "by": "Kasa Fue", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg"},
 "city_budapest": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/17-es_villamos_%282211%29.jpg/960px-17-es_villamos_%282211%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Budapest, Hungary", "by": "Varga \"Hamster\" Ákos, http://hampage.hu/kozlekedes/", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:17-es_villamos_(2211).jpg"},
@@ -2613,7 +2802,7 @@ const PHOTOS = {
 "city_baku": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Baku_city_at_night.jpg/960px-Baku_city_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Baku, Azerbaijan", "by": "Presidential Press and Information Office", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Baku_city_at_night.jpg"},
 "city_almaty": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Shymbulak%2C_Almaty_%28P1180200%29.jpg/960px-Shymbulak%2C_Almaty_%28P1180200%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Mountains above Almaty", "by": "Matti Blume", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Shymbulak,_Almaty_(P1180200).jpg"},
 "city_bishkek": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bishkek_City%27s_business_center.jpg/960px-Bishkek_City%27s_business_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Bishkek, Kyrgyzstan", "by": "Aitenir", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Bishkek_City%27s_business_center.jpg"},
-"city_samarkand": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/RegistanSquare_Samarkand.jpg/960px-RegistanSquare_Samarkand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Samarkand, Uzbekistan", "by": "Registan_-_Gusjer.jpg: Gustavo Jeronimo from Aranjuez, Spain derivative work: Mr", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg"},
+"city_samarkand": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/RegistanSquare_Samarkand.jpg/960px-RegistanSquare_Samarkand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Samarkand, Uzbekistan", "by": "Gustavo Jeronimo (edit by MrPanyGoff)", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg"},
 "city_dushanbe": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Panorama_with_buildings%2C_Dushanbe.jpg/960px-Panorama_with_buildings%2C_Dushanbe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Dushanbe, Tajikistan", "by": "Adam Harangozó", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_with_buildings,_Dushanbe.jpg"},
 "city_istanbul": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Historical_peninsula_and_modern_skyline_of_Istanbul.jpg/960px-Historical_peninsula_and_modern_skyline_of_Istanbul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Istanbul, Turkey", "by": "Hunanuk", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg"},
 "city_cappadocia": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Cappadoce-Avanos.jpg/960px-Cappadoce-Avanos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Cappadocia, Turkey", "by": "Ludovic Courtès", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Cappadoce-Avanos.jpg"},
@@ -2684,7 +2873,7 @@ const PHOTOS = {
 "city_bocas": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Casa_en_Bocas_del_Toro%2C_Panama.jpg/960px-Casa_en_Bocas_del_Toro%2C_Panama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Bocas del Toro, Panama", "by": "Tim Cook", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Casa_en_Bocas_del_Toro,_Panama.jpg"},
 "city_havana": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/DJI_0197_crp_wiki.jpg/960px-DJI_0197_crp_wiki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Havana, Cuba", "by": "RenaatPeeters", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg"},
 "city_santodomingo": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Fortaleza_Ozama_CCSD_11_2017_7145.jpg/960px-Fortaleza_Ozama_CCSD_11_2017_7145.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Santo Domingo, Dominican Republic", "by": "Mariordo (Mario Roberto Durán Ortiz)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Fortaleza_Ozama_CCSD_11_2017_7145.jpg"},
-"city_negril": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Negril_Jamaica_2007-09.jpg/960px-Negril_Jamaica_2007-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Negril, Jamaica", "by": "Unknown", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Negril_Jamaica_2007-09.jpg"},
+"city_negril": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Negril_Jamaica_2007-09.jpg/960px-Negril_Jamaica_2007-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Negril, Jamaica", "by": "Cocoloco", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Negril_Jamaica_2007-09.jpg"},
 "city_montevideo": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/PALACIO_LEGISLATIVO_01.JPG/960px-PALACIO_LEGISLATIVO_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Montevideo, Uruguay", "by": "Eduardo Ruggieri", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:PALACIO_LEGISLATIVO_01.JPG"},
 "city_asuncion": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Palacio_de_los_Lopez%2C_Asunci%C3%B3n_PAR%281%29.jpg/960px-Palacio_de_los_Lopez%2C_Asunci%C3%B3n_PAR%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Asunción, Paraguay", "by": "Stefano Vigorelli", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_Lopez,_Asunci%C3%B3n_PAR(1).jpg"},
 "city_sydney": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/960px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alt": "Sydney, Australia", "by": "Benh LIEU SONG (Flickr)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg"},
@@ -4705,7 +4894,7 @@ function loadDb() {
   if (dbReady) return dbReady;
   dbReady = new Promise(done => {
     const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    sc.src = 'vendor/supabase.js';   // supabase-js 2.45.4, self-hosted (MIT)
     sc.async = true;
     sc.onload = () => {
       try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { db = null; }
@@ -4809,6 +4998,7 @@ function openAuth(mode, why) {
   $('#authTitle').textContent = signup ? 'Create your account' : 'Log in';
   $('#nameField').hidden = !signup;
   $('#authSubmit').textContent = signup ? 'Create account' : 'Log in';
+  $('#authLegal').hidden = !signup;
   $('#authAlt').textContent = signup ? 'Already have an account?' : 'New here?';
   $('#authSwitch').textContent = signup ? 'Log in' : 'Create an account';
   $('#authPw').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
@@ -4917,7 +5107,10 @@ function renderAccount() {
       : '<p class="hint">No saved cities yet. Use “Save city” in the Community tab.</p>'}
     <h4 class="sub-h">Your reviews</h4>
     <p class="hint">${myRoutes} route rating${myRoutes === 1 ? '' : 's'} and ${myCities} city review${myCities === 1 ? '' : 's'} posted from this account.</p>
-    <button class="btn sm" type="button" data-acct="logout" style="margin-top:26px">Log out</button>`;
+    <button class="btn sm" type="button" data-acct="logout" style="margin-top:26px">Log out</button>
+    <h4 class="sub-h">Delete account</h4>
+    <p class="hint">Permanently deletes your account, your reviews, saved trips and saved cities. This can't be undone.</p>
+    <button class="btn sm danger" type="button" data-acct="deleteAccount">Delete my account</button>`;
 }
 $('#acctDlg').addEventListener('click', async e => {
   const b = e.target.closest('[data-acct]'); if (!b) return;
@@ -4929,6 +5122,16 @@ $('#acctDlg').addEventListener('click', async e => {
     toast('Logged out.'); return;
   }
   if (!u) return;
+  if (a === 'deleteAccount') {
+    if (prompt('This permanently deletes your account, reviews, saved trips and saved cities. Type DELETE to confirm.') !== 'DELETE') return;
+    b.disabled = true;
+    const { error } = await db.rpc('delete_my_account');
+    if (error) { b.disabled = false; return oops(error); }
+    $('#acctDlg').close();
+    try { await db.auth.signOut({ scope: 'local' }); } catch (err) { /* the account is already gone */ }
+    comm.cities = {}; comm.routes = {}; loaded.clear();
+    toast('Your account and everything in it has been deleted.'); render(); return;
+  }
   if (a === 'open') {
     const t = u.trips.find(x => x.id === id); if (!t) return;
     state = { ...defaultState(), ...clone(t.state) };
@@ -4958,7 +5161,8 @@ function reviewHTML(r, kind, key) {
   return `<div class="rvw"><div class="rvw-h"><span class="ava">${esc(r.name[0].toUpperCase())}</span><b>${esc(r.name)}</b><small>${fmtWhen(r.at)}</small>
       ${kind === 'route' ? starsHTML(r.stars) : `<span class="tag ${r.liked ? 'free' : 'est'}">${r.liked ? 'liked it' : 'not for me'}</span>`}
       ${r.next && CITIES[r.next] ? `<span class="tag">went on to ${esc(CITIES[r.next].name)}</span>` : ''}
-      ${r.user === myId() ? `<button class="linkbtn" type="button" data-del="${kind}|${esc(key)}|${r.id}">Delete</button>` : ''}</div>
+      ${r.user === myId() ? `<button class="linkbtn" type="button" data-del="${kind}|${esc(key)}|${r.id}">Delete</button>`
+        : `<button class="linkbtn rvw-report" type="button" data-report="${kind}|${r.id}" aria-label="Report this review by ${esc(r.name)}">Report</button>`}</div>
     ${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`;
 }
 const loginPrompt = what => `<button class="btn sm" type="button" data-login>${ic('i-user')} Log in to ${what}</button>`;
@@ -5108,6 +5312,17 @@ function communityClick(t) {
     }
     return true;
   }
+  const rep = t.closest('[data-report]');
+  if (rep) {
+    const [kind, rid] = rep.dataset.report.split('|');
+    if (!confirm('Report this review as spam, abusive, or breaking the law? It will be checked and removed if it breaks the rules.')) return true;
+    rep.disabled = true;
+    db.from('review_reports').insert({ kind, review_id: rid }).then(({ error }) => {
+      if (error) { rep.disabled = false; return oops(error); }
+      rep.textContent = 'Reported'; toast('Thanks. The review will be checked.');
+    }, () => { rep.disabled = false; toast(OFFLINE); });
+    return true;
+  }
   const del = t.closest('[data-del]');
   if (del) {
     const [kind, key, rid] = del.dataset.del.split('|'), route = kind === 'route', bag = route ? comm.routes : comm.cities, u = me();
@@ -5164,9 +5379,15 @@ $('#out').addEventListener('change', e => {
   window.addEventListener('scroll', queue, { passive: true });
 })();
 
+function licUrl(l) {
+  if (l === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  if (l === 'FAL') return 'https://artlibre.org/licence/lal/en/';
+  const m = /^CC (BY(?:-SA)?) ([\d.]+)(?: (\w+))?$/.exec(l);
+  return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}` : '';
+}
 $('#photoCredits').innerHTML = [...new Set(Object.values(PHOTOS))].map(ph =>
-  `<a href="${ph.page}" target="_blank" rel="noopener noreferrer">${esc(ph.alt)}</a> by ${esc(ph.by)}, ${esc(ph.lic)}`).join(' · ') +
-  '. All from Wikimedia Commons.';
+  `<a href="${ph.page}" target="_blank" rel="noopener noreferrer">${esc(ph.alt)}</a> by ${esc(ph.by)}, ${licUrl(ph.lic) ? `<a href="${licUrl(ph.lic)}" target="_blank" rel="noopener noreferrer license">${esc(ph.lic)}</a>` : esc(ph.lic)}`).join(' · ') +
+  '. All from Wikimedia Commons, resized and cropped to fit. Packtrack is not endorsed by the photographers.';
 
 /* ---------- daily exchange rates ----------
    A database job stores the day's rates (per 1 EUR) every morning at 01:10 UTC.
