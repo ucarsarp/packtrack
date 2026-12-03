@@ -1,5 +1,5 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/Inter-1ab1ad55.woff2) format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/InterTight-320adf24.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/InterTight-6c70c77f.woff2) format('woff2')}
 :root{color-scheme:light;--paper:#F3F2EE;--surface:#FFFFFF;--ink:#11110F;--ink-soft:#66655F;--sun:#FFD83D;--line:#E2E0D9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}

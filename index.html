@@ -6,6 +6,9 @@
 <title>Packtrack: the backpacker trip planner</title>
 <meta name="description" content="Tell us where, how long, and how much. We'll do the spreadsheet. Day-by-day backpacking plans with typical costs, hostels and transport.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD83D'/%3E%3Cpath d='M8 23c4-1 3-7 7-8s4-6 9-7' fill='none' stroke='%2311110F' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='1 5'/%3E%3Ccircle cx='8' cy='23' r='2.6' fill='%2311110F'/%3E%3Ccircle cx='24' cy='8' r='2.6' fill='%2311110F'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/InterTight-6c70c77f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-1ab1ad55.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <style>
 /* Inter, Inter Tight and Instrument Serif: SIL Open Font License 1.1, self-hosted */
 @font-face {
@@ -430,6 +433,7 @@ h1 em,h3 em{color:var(--ink-soft)}
   transform:translate3d(calc(var(--mx,0)*var(--d,1)*1px),calc(var(--my,0)*var(--d,1)*1px + var(--sy,0)*var(--d,1)*-1px),0) rotate(var(--rot,0deg));
   animation:snapIn 1s var(--ease) backwards;animation-delay:calc(.25s + var(--i,0)*.12s);transition:transform .5s var(--ease);will-change:transform}
 .snap img{border-radius:2px}
+.hero-stage.hold .snap{animation-play-state:paused}
 .snap:hover{z-index:6}
 .snap:hover img{transform:scale(1.05)}
 @keyframes snapIn{from{opacity:0;transform:translate3d(0,80px,0) rotate(calc(var(--rot,0deg)*-2)) scale(.85)}}
@@ -3709,9 +3713,48 @@ function renderInputs() {
 // Background updates (today's exchange rates, sign-in, community reviews) all call render().
 // Rewriting identical markup would reload every photo and replay the entrance animations,
 // so the page is only touched when the markup actually changed.
-function setOut(el, html) {
-  if (el._html === html) return false;
-  el._html = html; el.innerHTML = html; return true;
+/* Write a view into the page. A new view, or a real itinerary change (replay), is drawn from scratch so the
+   entrance animations play. Anything else (late exchange rates, account and review counts arriving, budget
+   edits) is patched into the existing nodes, so photos stay put and nothing animates in a second time. */
+const KEEP_CLASSES = ['in', 'noimg', 'hold'];          // classes added at runtime that a patch must keep
+function patchNode(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name) && name !== 'class' && name !== 'style' && name !== 'open') a.removeAttribute(name);
+  for (const { name, value } of [...b.attributes]) {
+    if (name === 'class') {
+      const keep = KEEP_CLASSES.filter(c => a.classList.contains(c) && !b.classList.contains(c));
+      const v = keep.length ? (value + ' ' + keep.join(' ')).trim() : value;
+      if (a.getAttribute('class') !== v) a.setAttribute('class', v);
+    } else if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  }
+  if (!b.hasAttribute('class') && a.hasAttribute('class')) {
+    const keep = KEEP_CLASSES.filter(c => a.classList.contains(c));
+    if (keep.length) a.setAttribute('class', keep.join(' ')); else a.removeAttribute('class');
+  }
+  if ((a.nodeName === 'INPUT' || a.nodeName === 'TEXTAREA' || a.nodeName === 'SELECT') && document.activeElement !== a && a.value !== b.value) a.value = b.value;
+  if (a.id === 'map') return;                            // the map draws its own contents
+  const ac = [...a.childNodes], bc = [...b.childNodes];
+  bc.forEach((n, i) => { if (i < ac.length) patchNode(ac[i], n); else a.appendChild(n); });
+  for (let i = bc.length; i < ac.length; i++) ac[i].remove();
+}
+function setOut(el, html, view = '', replay = false) {
+  if (el._html === html && el._view === view) return false;
+  if (replay || el._view !== view || !el.firstChild) { el.innerHTML = html; }
+  else { const t = document.createElement('template'); t.innerHTML = html; patchNode(el, (() => { const d = el.cloneNode(false); d.append(t.content); return d; })()); }
+  el._html = html; el._view = view; return true;
+}
+// Hold the hero snapshots back until their photos have arrived, so the frames never fly in empty
+function armHero() {
+  const st = $('#heroStage'); if (!st || st._armed) return;
+  st._armed = true;
+  const imgs = [...st.querySelectorAll('img')].filter(i => !(i.complete && i.naturalWidth));
+  if (!imgs.length || reducedMotion) return;
+  st.classList.add('hold');
+  let left = imgs.length, done = false;
+  const go = () => { if (done) return; done = true; requestAnimationFrame(() => st.classList.remove('hold')); };
+  imgs.forEach(i => { const f = () => { if (--left <= 0) go(); }; i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); });
+  setTimeout(go, 1800);
 }
 function renderMain() {
   const out = $('#out'), mbar = $('#mbar');
@@ -3722,13 +3765,13 @@ function renderMain() {
     fixes = []; upgrades = []; ui.sig = ''; ui.prevTotal = 0;
     mbar.hidden = true;
     document.body.classList.add('no-plan');
-    if (plan.reason === 'short') { setOut(out, shortHTML()); return; }
-    if (!origin) { document.body.classList.add('is-empty'); setOut(out, emptyHTML()); return; }
+    if (plan.reason === 'short') { setOut(out, shortHTML(), 'short'); return; }
+    if (!origin) { document.body.classList.add('is-empty'); setOut(out, emptyHTML(), 'empty'); armHero(); return; }
     // a starting point but no route yet: ideas, plus what people say about that city
     if (ui.tab !== 'community' && ui.tab !== 'discover') ui.tab = 'ideas';
     out.dataset.tab = ui.tab;
     setOut(out, navHTML([['ideas', 'Route ideas', ''], ['community', 'Community', communityCount([origin.start.id]) || ''], ['discover', 'More routes', '']]) +
-      `<h1 class="sr-only">Route ideas from ${esc(origin.label || origin.start.name)}</h1><div class="pane" data-pane="ideas">${ideas}</div><div class="pane" data-pane="community">${communityHTML(origin)}</div><div class="pane" data-pane="discover">${discoverHTML()}</div>`);
+      `<h1 class="sr-only">Route ideas from ${esc(origin.label || origin.start.name)}</h1><div class="pane" data-pane="ideas">${ideas}</div><div class="pane" data-pane="community">${communityHTML(origin)}</div><div class="pane" data-pane="discover">${discoverHTML()}</div>`, 'ideas:' + state.origin);
     return;
   }
   const budgetEUR = state.budget / cur().rate;
@@ -3807,9 +3850,12 @@ function renderMain() {
 
     <div class="pane" data-pane="book">${bookingHTML(items)}</div>
     <div class="pane" data-pane="community">${communityHTML(origin)}</div>
-    <div class="pane" data-pane="discover">${discoverHTML()}</div>`);
+    <div class="pane" data-pane="discover">${discoverHTML()}</div>`, 'plan', changed);
 
-  if (fresh) renderMap(changed);
+  { // the map keeps its drawing unless the route, the currency or its width changed
+    const box = $('#map'), mk = ui.sig + '|' + state.cur + '|' + (box ? box.clientWidth : 0);
+    if (fresh && box && (changed || !box.firstChild || box._key !== mk)) { renderMap(changed); box._key = mk; }
+  }
 
   // count the headline number up or down from where it was
   const totalLocal = plan.total * cur().rate;
