@@ -967,6 +967,8 @@ a:hover{text-decoration-color:var(--ink)}
 .btn.primary{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:600}
 .btn.primary::before{content:"";width:8px;height:8px;background:currentColor;flex:none}
 .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.btn.is-saved,.btn.is-saved:disabled{background:var(--ink);border-color:var(--ink);color:var(--paper);opacity:1}
+.btn.is-saved:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 82%,var(--paper));border-color:var(--ink);color:var(--paper)}
 .btn.danger{background:transparent;border-color:#b3261e;color:#b3261e} .btn.danger:hover{background:#b3261e;color:#fff}
 .foot-legal{margin-top:14px;font-size:14px} .foot-legal a{color:inherit} .auth-legal{font-size:13px;margin-top:10px;text-align:center} .auth-legal a{color:inherit}
 .rvw-report{opacity:.7} .rvw-report:hover{opacity:1}
@@ -3760,7 +3762,8 @@ function renderMain() {
         <p>${state.days} days · ${fmtDate(plan.days[0].date)} to ${fmtDateLong(plan.days[plan.days.length - 1].date)} · ${STYLE_LABEL[state.style]} · ${state.stops.length} stop${state.stops.length > 1 ? 's' : ''}</p>
       </div>
       <div class="head-actions">${tweaks ? `<span class="tweaks">${tweaks} custom tweak${tweaks > 1 ? 's' : ''} <button class="btn sm ghost" type="button" data-act="resetTweaks">Reset</button></span>` : ''}
-        <button class="btn sm" type="button" data-act="saveTrip">${ic('i-save')} Save trip</button>
+        ${tripSavedNow() ? `<button class="btn sm is-saved" type="button" data-act="saveTrip" aria-pressed="true" title="Saved to your account. Click to remove it.">${ic('i-check')} Saved</button>`
+          : `<button class="btn sm" type="button" data-act="saveTrip" aria-pressed="false">${ic('i-save')} Save trip</button>`}
         <button class="head-total ${status}" type="button" data-act="goSummary">
           <span><b>${money(plan.total)}</b><small>${state.budget > 0 ? 'of ' + moneyLocal(state.budget) : 'no budget set'}</small><span class="sr-only">${status === 'none' ? '' : ', ' + { ok: 'under budget', warn: 'cutting it close', over: 'over budget' }[status]}. Show the cost summary</span></span>
           ${state.budget > 0 ? `<span class="hb" aria-hidden="true"><i style="width:${Math.min(100, Math.round(ratio * 100))}%"></i></span>` : ''}
@@ -5062,17 +5065,34 @@ document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click
 const needLogin = why => { if (me()) return false; openAuth('login', why); return true; };
 
 /* ---------- lists: saved trips and saved cities ---------- */
-async function saveTrip() {
+const tripKeyNow = () => (routeKey() + '|' + state.days).slice(0, 520);
+function tripSavedNow() { const u = me(); return !!(u && plan.ok && u.trips.some(t => t.key === tripKeyNow())); }
+let savingTrip = false;
+async function saveTrip(toggle) {
   if (needLogin('Log in to save trips to your account.')) return;
   if (!plan.ok) { toast('Build a route first, then save it.'); return; }
-  const u = me(), first = CITIES[state.stops[0].id], last = CITIES[state.stops[state.stops.length - 1].id];
+  if (savingTrip) return;
+  const u = me(), key = tripKeyNow(), had = u.trips.find(t => t.key === key);
+  if (had && toggle) {                       // pressing "Saved" again removes it
+    savingTrip = true;
+    const { error } = await db.from('saved_trips').delete().eq('id', had.id);
+    savingTrip = false;
+    if (error) return oops(error);
+    u.trips = u.trips.filter(t => t.id !== had.id);
+    render(); if ($('#acctDlg').open) renderAccount();
+    toast(`Removed “${had.name}” from your trips.`); return;
+  }
+  const first = CITIES[state.stops[0].id], last = CITIES[state.stops[state.stops.length - 1].id];
   const name = (state.name || (state.stops.length > 1 ? `${first.name} to ${last.name}` : first.name)).slice(0, 80);
-  const row = { user_id: u.id, trip_key: (routeKey() + '|' + state.days).slice(0, 520), name,
+  savingTrip = true;
+  const row = { user_id: u.id, trip_key: key, name,
     sub: `${state.days} days · ${state.stops.length} stop${state.stops.length > 1 ? 's' : ''} · ${money(plan.total)} typical`, state: clone(state) };
   const { data, error } = await db.from('saved_trips').upsert(row, { onConflict: 'user_id,trip_key' }).select('id,created_at').single();
+  savingTrip = false;
   if (error) return oops(error);
   u.trips = [{ id: data.id, key: row.trip_key, name, sub: row.sub, state: row.state, at: data.created_at }]
     .concat(u.trips.filter(t => t.key !== row.trip_key)).slice(0, 30);
+  render();
   toast(`Saved “${name}” to your trips.`);
   if ($('#acctDlg').open) renderAccount();
 }
@@ -5095,7 +5115,8 @@ function renderAccount() {
     <h3>${esc(u.name)}</h3>
     <p class="hint">${esc(u.email)} · only you can see your email and your lists</p>
     <h4 class="sub-h">Saved trips</h4>
-    <button class="btn sm primary" type="button" data-acct="save" ${plan.ok ? '' : 'disabled'}>${ic('i-save')} Save the current trip</button>
+    ${tripSavedNow() ? `<button class="btn sm is-saved" type="button" disabled>${ic('i-check')} Current trip saved</button>`
+      : `<button class="btn sm primary" type="button" data-acct="save" ${plan.ok ? '' : 'disabled'}>${ic('i-save')} Save the current trip</button>`}
     ${u.trips.length ? u.trips.map(t => `<div class="lrow"><div><b>${esc(t.name)}</b><small>${esc(t.sub)} · saved ${fmtWhen(t.at)}</small></div>
       <button class="btn sm" type="button" data-acct="open" data-id="${t.id}">Open</button>
       <button class="rm" type="button" data-acct="delTrip" data-id="${t.id}" aria-label="Delete ${esc(t.name)}">${ic('i-x')}</button></div>`).join('')
@@ -5214,7 +5235,7 @@ function cityBoxHTML(id) {
           <div class="chips">${onwardFrom(c).map(x => chip(x.c.id, `${ic(MODES[x.o.mode].icon)} ${esc(x.c.name)} · ${fmtDur(x.o.h)} · ${money(x.o.price)}`)).join('')}</div>
           <div class="chips" style="margin-top:16px">
             <button class="btn sm" type="button" data-ideas-from="${id}">Route ideas from ${esc(c.name)}</button>
-            <button class="btn sm ghost" type="button" data-savecity="${id}">${ic('i-save')} ${saved ? 'Saved to your cities' : 'Save city'}</button>
+            <button class="btn sm ${saved ? 'is-saved' : 'ghost'}" type="button" data-savecity="${id}" aria-pressed="${saved}"${saved ? ' title="Click to remove it from your cities."' : ''}>${ic(saved ? 'i-check' : 'i-save')} ${saved ? 'Saved' : 'Save city'}</button>
           </div>
         </div>
         <div>
@@ -5256,7 +5277,7 @@ function communityHTML(origin) {
 /* Clicks inside the Community tab (and the Save trip button). Returns true if it handled the click. */
 function communityClick(t) {
   if (t.closest('[data-login]')) { openAuth('login'); return true; }
-  if (t.closest('[data-act="saveTrip"]')) { saveTrip(); return true; }
+  if (t.closest('[data-act="saveTrip"]')) { saveTrip(true); return true; }
   const head = t.closest('[data-cityhead]');
   if (head) {
     const id = head.dataset.cityhead, open = !ui.cityOpen.has(id);
